@@ -205,3 +205,41 @@ Datasets, generated reports, screenshots, and local environment files are exclud
 **Domain:** Data Engineering and Banking Analytics
 **Database:** MySQL
 **ETL and Detection:** Python and SQL
+
+## SQL Investigation and Analytics
+
+The SQL investigation module developed by Shreya
+contains 15 analytical queries implemented in
+`sql/08_investigation_queries.sql`.
+
+The module covers:
+
+- Account-level transaction activity
+- Customer-level debit and credit analysis
+- Payment mode and branch-wise analysis
+- Failed and repeated failed transactions
+- Unusually high daily debit amounts
+- Inactive accounts
+- Daily and monthly transaction trends
+- Customer transaction activity rankings
+- Geographic transaction analysis
+- Monthly increases in account activity
+
+### Execution
+
+Execute `sql/08_investigation_queries.sql` after
+completing the database setup and data loading.
+
+### Integration Validation
+
+- All 15 investigation queries executed.
+- No SQL errors, warnings or truncation messages found.
+- 16 SQL execution screenshots retained locally.
+- All 1,984 transactions and 119 accounts preserved.
+- All 440 suspicious activity alerts preserved.
+- 409 unique suspicious transactions preserved.
+- 27 suspicious accounts preserved.
+
+The SQL investigation module is read-only and does
+not modify the existing database records.
+
