@@ -1,0 +1,42 @@
+flowchart TD
+    A["Python Synthetic Data Generation"]
+    B["Raw Banking CSV Files"]
+    C["Python ETL and Data Quality"]
+    D["Cleaned Banking Datasets"]
+    E["MySQL Source Tables"]
+    F["Python Detection - Seven Rules"]
+    G["SQL Detection - Seven Rules"]
+    H["Python Risk Report CSV Files"]
+    I["MySQL Risk Reporting Tables"]
+    J["Python-SQL Detection Reconciliation"]
+    K["15 SQL Investigation Queries"]
+    L["Power BI Dashboard - Pending Integration"]
+    M["Baseline and Reporting Validation"]
+    N["Isolated SQL Challenge Tests"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+    E --> G
+    F --> H
+    H --> I
+    G --> J
+    I --> J
+    E --> K
+    E --> M
+    I --> M
+    E -.-> N
+    E -.-> L
+    I -.-> L
+
+    classDef data fill:#e8eef5,stroke:#475569,color:#172033
+    classDef process fill:#dbeafe,stroke:#2563eb,color:#172033
+    classDef reporting fill:#ccfbf1,stroke:#0f766e,color:#172033
+    classDef pending fill:#f1f5f9,stroke:#64748b,color:#172033,stroke-dasharray:5 5
+
+    class B,D,E data
+    class A,C,F,G process
+    class H,I,J,K,M,N reporting
+    class L pending

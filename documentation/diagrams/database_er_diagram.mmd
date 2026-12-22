@@ -1,0 +1,98 @@
+erDiagram
+    CUSTOMERS ||--o{ ACCOUNTS : customer_id
+    BRANCHES ||--o{ ACCOUNTS : branch_name
+    ACCOUNTS ||--o{ TRANSACTIONS : account_id
+    ACCOUNTS ||--o| ACCOUNT_RISK : account_id
+    ACCOUNTS ||--o{ TRANSACTION_RISK : account_id
+    TRANSACTIONS ||--o| TRANSACTION_RISK : transaction_id
+    ACCOUNTS ||--o{ SUSPICIOUS_ACTIVITY_ALERTS : account_id
+    TRANSACTIONS ||--o{ SUSPICIOUS_ACTIVITY_ALERTS : transaction_id
+
+    CUSTOMERS {
+        varchar customer_id PK
+        varchar customer_name
+        varchar email
+        varchar phone_number
+        varchar city
+        varchar state
+        date registration_date
+    }
+
+    BRANCHES {
+        varchar branch_id PK
+        varchar branch_name UK
+        varchar city
+        varchar state
+        varchar branch_manager
+    }
+
+    ACCOUNTS {
+        varchar account_id PK
+        varchar customer_id FK
+        varchar account_type
+        varchar branch_name FK
+        date account_open_date
+        varchar account_status
+        decimal available_balance
+    }
+
+    TRANSACTIONS {
+        varchar transaction_id PK
+        varchar account_id FK
+        date transaction_date
+        time transaction_time
+        varchar transaction_type
+        decimal transaction_amount
+        varchar transaction_mode
+        varchar merchant_name
+        varchar transaction_location
+        varchar transaction_status
+    }
+
+    ACCOUNT_RISK {
+        varchar account_id PK,FK
+        varchar customer_id
+        varchar branch_name
+        varchar account_status
+        int total_transactions
+        int suspicious_transactions
+        int total_alerts
+        int highest_risk_score
+        varchar risk_category
+    }
+
+    TRANSACTION_RISK {
+        varchar transaction_id PK,FK
+        varchar account_id FK
+        date transaction_date
+        time transaction_time
+        varchar transaction_type
+        decimal transaction_amount
+        varchar transaction_mode
+        varchar merchant_name
+        varchar transaction_location
+        varchar transaction_status
+        varchar account_status
+        varchar branch_name
+        int risk_score
+        int alert_count
+        text detection_rules
+        text risk_reasons
+        varchar risk_category
+    }
+
+    SUSPICIOUS_ACTIVITY_ALERTS {
+        bigint alert_id PK
+        varchar transaction_id FK
+        varchar account_id FK
+        decimal transaction_amount
+        varchar detection_rule
+        varchar risk_category
+        text reason
+        int risk_score
+    }
+
+    DETECTION_RULE_SUMMARY {
+        varchar detection_rule PK
+        int alert_count
+    }
